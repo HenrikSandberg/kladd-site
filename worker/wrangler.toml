@@ -1,0 +1,22 @@
+# Cloudflare Worker behind the support form on the Kladd website.
+# Secrets (GITHUB_TOKEN, TURNSTILE_SECRET) are not in this file: see README.md.
+name = "kladd-support"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+GITHUB_REPO = "HenrikSandberg/Kladd"
+ALLOWED_ORIGINS = "https://henriksandberg.github.io"
+# Set to "true" (for example in .dev.vars) to also allow http://localhost:8000.
+ALLOW_LOCALHOST = "false"
+
+# KV namespace "kladd-support-contacts": contact addresses (issue-<number>, 180 days)
+# and rate-limit counters (rate-<sha256 of IP>, 1 hour).
+[[kv_namespaces]]
+binding = "CONTACTS"
+id = "9a17ad8dfef245b4b90cdfcaaa355324"
+
+# Workers Logs are left off on purpose: invocation logs include request metadata such
+# as the visitor's IP address, which the privacy policy says is not stored. The Worker
+# only logs errors without report text (visible with `npx wrangler tail`).

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support: Kladd</title>
+<meta name="description" content="Answers to common questions about Kladd, and a form for bug reports, feature requests and questions.">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1917" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://henriksandberg.github.io/kladd-site/support.html">
+<link rel="alternate" hreflang="en" href="https://henriksandberg.github.io/kladd-site/support.html">
+<link rel="alternate" hreflang="nb" href="https://henriksandberg.github.io/kladd-site/no/support.html">
+<link rel="alternate" hreflang="x-default" href="https://henriksandberg.github.io/kladd-site/support.html">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="js/support.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="nav-brand" href="index.html"><img src="img/icon.png" alt="" width="32" height="32">Kladd</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="support.html" aria-current="page">Support</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a class="lang-switch" href="no/support.html" hreflang="nb" lang="nb">Norsk</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <h1>Support</h1>
+  <p class="updated">
+    Kladd is made by one person. Start with the questions below. If they don’t
+    help, <a href="#contact">send a report</a> and I’ll get back to you.
+  </p>
+
+  <h2 id="faq">Frequently asked questions</h2>
+
+  <div class="faq">
+    <details>
+      <summary>Where are my files?</summary>
+      <div class="answer">
+        <p>
+          In iCloud Drive, in a folder called <strong>Kladd</strong>. Every document is
+          an ordinary <code>.md</code> file you can open in any text editor.
+        </p>
+        <ul>
+          <li><strong>Mac:</strong> Finder ▸ iCloud Drive ▸ Kladd.</li>
+          <li><strong>iPhone and iPad:</strong> the Files app ▸ iCloud Drive ▸ Kladd.</li>
+        </ul>
+        <p>
+          Documents at the top level are your Inbox, and each subfolder is one of your
+          folders. Attachments for <code>Name.md</code> live in <code>Name.assets</code>
+          next to it. A hidden <code>.kladd</code> folder holds the trash and version
+          history; please leave it alone.
+        </p>
+        <p>
+          If iCloud Drive is turned off or unavailable, Kladd keeps your library on the
+          device instead, and the sidebar tells you so.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>My documents aren’t syncing between devices.</summary>
+      <div class="answer">
+        <p>Kladd syncs through Apple’s iCloud Drive. Check these, in order:</p>
+        <ul>
+          <li>All devices are signed in to the <strong>same Apple Account</strong>.</li>
+          <li>iCloud Drive is turned on: <em>Settings ▸ [your name] ▸ iCloud ▸ iCloud Drive</em> on iPhone and iPad, <em>System Settings ▸ [your name] ▸ iCloud ▸ iCloud Drive</em> on the Mac.</li>
+          <li>Kladd is allowed to use iCloud Drive in the list of apps on that same screen.</li>
+          <li>Your iCloud storage isn’t full.</li>
+          <li>The device is online, and Low Power Mode or Low Data Mode isn’t pausing sync.</li>
+        </ul>
+        <p>
+          Large changes and the first sync on a new device can take a few minutes. A
+          good test is to open the <strong>Kladd</strong> folder in Finder or the Files
+          app: if the file has changed there but not in Kladd, please
+          <a href="#contact">report it</a>.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I get back text I deleted?</summary>
+      <div class="answer">
+        <p><strong>Text inside a document:</strong> Kladd keeps a version before every change that matters, including merges and assistant edits. On the Mac, choose <em>File ▸ Browse Version History…</em> (or the clock button in the toolbar) to see what changed and restore a version, or restore it as a copy. On iPhone and iPad, versions are saved in the same way, but for now you browse and restore them on a Mac.</p>
+        <p><strong>A whole document:</strong> open <strong>Trash</strong> in the sidebar. Deleted documents stay there for 30 days, and you can put them back. Kladd never deletes anything outside the trash.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What is a file called “Name (Conflict …).md”?</summary>
+      <div class="answer">
+        <p>
+          When the same document is changed in two places at once, for example on your
+          Mac and your iPhone while one of them was offline, Kladd merges changes to
+          different lines automatically, after keeping your text as a version first.
+        </p>
+        <p>
+          If both sides changed the same lines, Kladd keeps your text and saves the other
+          side next to it as <code>Name (Conflict 2026-11-16 14.03.22).md</code>. Nothing
+          is thrown away. Compare the two, copy over what you need, and move the conflict
+          copy to the trash.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does Kladd work offline?</summary>
+      <div class="answer">
+        <p>
+          Yes. Your documents are files on the device, so you can read and write without
+          a connection, and iCloud Drive syncs the changes when you’re back online. If
+          your device keeps rarely used files only in iCloud to save space, those need a
+          connection the first time you open them.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does Kladd collect my data?</summary>
+      <div class="answer">
+        <p>
+          No. There are no analytics, no tracking, no ads and no accounts, and the app
+          sends nothing to me. Your documents stay on your devices and in your own iCloud
+          Drive. The details are in the <a href="privacy.html">privacy policy</a>.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I use Kladd with Claude or another AI assistant?</summary>
+      <div class="answer">
+        <p>
+          Kladd for Mac includes an MCP server, so assistants that support the Model
+          Context Protocol, such as Claude, can search, read and write your library. It’s
+          <strong>off by default</strong>. Turn it on in <em>Kladd ▸ Settings ▸ Assistants</em>,
+          and choose read only, or read and write. The same pane copies the setup for
+          Claude Desktop and Claude Code.
+        </p>
+        <p>
+          The assistant goes through Kladd just like your own typing: a version is saved
+          before every change, and it can’t delete, move or rename anything.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I contribute?</summary>
+      <div class="answer">
+        <p>
+          Soon. The source code will be published on GitHub under the MIT license once
+          Kladd is on the App Store, and pull requests will be welcome then. Until then,
+          ideas and bug reports through the form below are a great help.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <h2 id="contact">Report a problem or suggest a feature</h2>
+  <p>
+    A good bug report tells me what you did, what you expected to happen and what
+    happened instead. Your device, system version and Kladd version help a lot too.
+  </p>
+
+  <noscript>
+    <div class="callout noscript-note">
+      <p>
+        This form needs JavaScript. You can also open an issue on
+        <a href="https://github.com/HenrikSandberg/Kladd/issues/new/choose">GitHub</a>
+        (this works once the repository is public).
+      </p>
+    </div>
+  </noscript>
+
+  <form id="support-form" class="form" hidden novalidate
+        data-endpoint="https://kladd-support.henriksandberg.workers.dev/issue"
+        data-lang="en">
+
+    <fieldset class="field">
+      <legend>What is it about?</legend>
+      <div class="choices">
+        <label><input type="radio" name="kind" value="bug" checked> Bug report</label>
+        <label><input type="radio" name="kind" value="feature"> Feature request</label>
+        <label><input type="radio" name="kind" value="question"> Question</label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="title">Title</label>
+      <span class="hint" id="title-hint">A short summary, for example “Images disappear after renaming a document”.</span>
+      <input type="text" id="title" name="title" required minlength="3" maxlength="120" aria-describedby="title-hint" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <span class="hint" id="description-hint">For a bug: the steps that lead to it, what you expected, and what happened instead. For an idea: what you want to do and why.</span>
+      <textarea id="description" name="description" required minlength="10" maxlength="5000" aria-describedby="description-hint"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="platform">Device</label>
+        <select id="platform" name="platform" required>
+          <option value="mac">Mac</option>
+          <option value="iphone">iPhone</option>
+          <option value="ipad">iPad</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="osVersion">System version <span class="optional">(optional)</span></label>
+        <input type="text" id="osVersion" name="osVersion" maxlength="40" placeholder="macOS 27.1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="appVersion">Kladd version <span class="optional">(optional)</span></label>
+        <input type="text" id="appVersion" name="appVersion" maxlength="40" placeholder="1.0 (1)" aria-describedby="appVersion-hint" autocomplete="off">
+      </div>
+    </div>
+    <p class="hint" id="appVersion-hint">You find the Kladd version under Kladd ▸ About Kladd on the Mac, and at the bottom of Settings on iPhone and iPad.</p>
+
+    <div class="field">
+      <label for="email">Email <span class="optional">(optional)</span></label>
+      <span class="hint" id="email-hint">Only used to reply to you. It is never published and is deleted after 180 days.</span>
+      <input type="email" id="email" name="email" maxlength="254" aria-describedby="email-hint" autocomplete="email">
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <p class="notice">
+      What you write (except your email) becomes an issue in Kladd’s GitHub repository,
+      which will be public once the source is opened. Don’t include personal information.
+    </p>
+
+    <div class="turnstile">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGDIUZB4vdKABY5D" data-language="en" data-theme="auto" data-action="support-form"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send</button>
+
+    <div id="form-status" class="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <script type="application/json" id="support-strings">
+  {
+    "sending": "Sending…",
+    "send": "Send",
+    "success": "Thanks! Your report is #{number}.",
+    "successNoNumber": "Thanks! Your report has been sent.",
+    "missingTitle": "Please write a title of at least 3 characters.",
+    "missingDescription": "Please write a description of at least 10 characters.",
+    "invalidEmail": "That email address doesn’t look right. Check it, or leave the field empty.",
+    "turnstileMissing": "Please wait for the spam check to finish, then try again.",
+    "error.invalid_field": "Something in the form isn’t valid. Check the fields and try again.",
+    "error.bad_request": "The report couldn’t be read. Please reload the page and try again.",
+    "error.too_large": "The report is too long. Please shorten the description.",
+    "error.turnstile_failed": "The spam check failed. Please wait a moment and try again.",
+    "error.rate_limited": "You’ve sent several reports in a short time. Please try again in an hour.",
+    "error.github_failed": "The report couldn’t be saved right now. Please try again later.",
+    "error.forbidden_origin": "This form can only be sent from Kladd’s website.",
+    "error.network": "Couldn’t reach the server. Check your connection and try again.",
+    "error.unknown": "Something went wrong. Please try again later."
+  }
+  </script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="no/support.html" hreflang="nb" lang="nb">Norsk</a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Henrik Sandberg</p>
+  </div>
+</footer>
+</body>
+</html>

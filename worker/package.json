@@ -1,0 +1,9 @@
+{
+  "name": "kladd-support",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker behind the support form on the Kladd website. No dependencies.",
+  "scripts": {
+    "test": "node --test test"
+  }
+}
