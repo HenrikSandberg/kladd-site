@@ -21,8 +21,8 @@ no/                 The same three pages in Norwegian, same file names
 404.html            Bilingual "page not found" (GitHub Pages serves it for any missing path)
 css/style.css       All styling: light and dark, no framework
 js/support.js       The contact form (shared by both languages)
-img/icon.png        App icon (add it)
-img/screenshots/en/ mac-1.webp, iphone-1.webp, ipad-1.webp (add them)
+img/icon.png        App icon (512 px, exported from the app's Kladd.icns)
+img/screenshots/en/ mac-1.jpg, iphone-1.jpg, ipad-1.jpg (from the App Store screenshots)
 img/screenshots/no/ The same, with the app in Norwegian
 worker/             Cloudflare Worker that turns form reports into GitHub issues
 .nojekyll           Serve files as they are, without Jekyll
@@ -44,15 +44,13 @@ which are absolute.
 directly above it has the replacement badge markup; fill in the app id and add the
 badge SVGs (Apple's marketing resources, English and Norwegian) to `img/`.
 
-**Screenshots:** put WebP files in `img/screenshots/en/` and `img/screenshots/no/`
-with the names above. The `width`/`height` attributes in the `<img>` tags are only
-placeholders for the aspect ratio; update them to the real sizes, and make the
-`alt` text describe what each screenshot shows. To convert:
+**Screenshots:** JPEGs in `img/screenshots/en/` and `img/screenshots/no/`, made from
+the App Store screenshots with `sips` (built into macOS, which can't write WebP):
 
 ```bash
-cwebp -q 82 -resize 1600 0 mac.png -o img/screenshots/en/mac-1.webp
-cwebp -q 82 -resize 660 0 iphone.png -o img/screenshots/en/iphone-1.webp
-cwebp -q 82 -resize 1032 0 ipad.png -o img/screenshots/en/ipad-1.webp
+sips -s format jpeg -s formatOptions 82 -Z 1600 "Mac – 1.png" --out img/screenshots/en/mac-1.jpg
+sips -s format jpeg -s formatOptions 82 -Z 1434 "iPhone 6.9 – 1.png" --out img/screenshots/en/iphone-1.jpg
+sips -s format jpeg -s formatOptions 82 -Z 1376 "iPad 13 – 2.png" --out img/screenshots/en/ipad-1.jpg
 ```
 
 **The contact form:** the endpoint is in `data-endpoint` on the `<form>` in both
