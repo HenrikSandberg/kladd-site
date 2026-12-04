@@ -184,10 +184,23 @@ code {
 
 .actions {
   display: flex;
+  align-items: center;
   gap: 0.75rem;
   justify-content: center;
   flex-wrap: wrap;
   margin: 2rem 0 1rem;
+}
+
+.app-store-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  border-radius: 8px;
+}
+.app-store-badge img {
+  display: block;
+  height: 52px;
+  width: auto;
 }
 
 .btn {
@@ -207,8 +220,6 @@ code {
 .btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
 .btn-ghost { border-color: var(--rule); color: var(--ink); background: transparent; }
 .btn-ghost:hover { border-color: var(--ink-soft); color: var(--ink); text-decoration: none; }
-.btn-static { cursor: default; }
-.btn-static:hover { background: var(--accent); }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 
 .fine { font-size: 0.95rem; color: var(--ink-soft); margin: 0.25rem 0; }

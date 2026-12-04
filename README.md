@@ -22,6 +22,7 @@ no/                 The same three pages in Norwegian, same file names
 css/style.css       All styling: light and dark, no framework
 js/support.js       The contact form (shared by both languages)
 img/icon.png        App icon (512 px, exported from the app's Kladd.icns)
+img/app-store-badge*.svg  Official Apple App Store badges (English and Norwegian, light and dark)
 img/screenshots/en/ mac-1.jpg, iphone-1.jpg, ipad-1.jpg (from the App Store screenshots)
 img/screenshots/no/ The same, with the app in Norwegian
 worker/             Cloudflare Worker that turns form reports into GitHub issues
@@ -38,11 +39,6 @@ script is Cloudflare Turnstile, on the support pages.
 Norwegian page under `no/`. Links are relative (`support.html`, `../css/style.css`),
 except the `hreflang`/`canonical` links in each `<head>` and the links in `404.html`,
 which are absolute.
-
-**Adding the App Store link once the app is live:** in `index.html` and
-`no/index.html`, find `<span class="btn btn-primary btn-static">`. The HTML comment
-directly above it has the replacement badge markup; fill in the app id and add the
-badge SVGs (Apple's marketing resources, English and Norwegian) to `img/`.
 
 **Screenshots:** JPEGs in `img/screenshots/en/` and `img/screenshots/no/`, made from
 the App Store screenshots with `sips` (built into macOS, which can't write WebP):
