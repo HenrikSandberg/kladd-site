@@ -26,6 +26,10 @@
   }
 
   var endpoint = form.getAttribute("data-endpoint");
+  // Kluss's support page: the report is marked with the app, and the title gets a prefix
+  // so the issue is recognisable even where the Worker doesn't know the `app` field.
+  var app = form.getAttribute("data-app") === "kluss" ? "kluss" : undefined;
+  var titlePrefix = form.getAttribute("data-title-prefix") || "";
   var lang = form.getAttribute("data-lang") === "nb" ? "nb" : "en";
   var status = document.getElementById("form-status");
   var button = form.querySelector('button[type="submit"]');
@@ -68,6 +72,11 @@
     return text === "" ? undefined : text;
   }
 
+  function withPrefix(title) {
+    if (!titlePrefix || title === "" || title.indexOf(titlePrefix) === 0) return title;
+    return titlePrefix + title;
+  }
+
   function checkedKind() {
     var checked = form.querySelector('input[name="kind"]:checked');
     return checked ? checked.value : "bug";
@@ -105,18 +114,19 @@
 
     var payload = {
       kind: checkedKind(),
-      title: value("title"),
+      title: withPrefix(value("title")),
       description: value("description"),
       platform: value("platform") || "other",
       osVersion: optional("osVersion"),
       appVersion: optional("appVersion"),
       email: optional("email"),
       lang: lang,
+      app: app,
       website: form.elements.website ? form.elements.website.value : "",
       turnstileToken: turnstileToken()
     };
 
-    if (payload.title.length < 3) {
+    if (value("title").length < 3) {
       markInvalid(form.elements.title, t("missingTitle"));
       return;
     }

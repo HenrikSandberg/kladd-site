@@ -34,6 +34,12 @@ export const PLATFORMS = {
   other: "Other",
 };
 
+/** The app a report is about. Kluss's support page sends "kluss"; older pages send nothing (Kladd). */
+export const APPS = {
+  kladd: { name: "Kladd", label: null },
+  kluss: { name: "Kluss", label: "kluss" },
+};
+
 export const LANGUAGES = {
   en: "English",
   nb: "Norwegian (bokmål)",
@@ -131,6 +137,12 @@ export function validateSubmission(body) {
     lang = body.lang;
   }
 
+  let app = "kladd";
+  if (body.app !== undefined && body.app !== null) {
+    if (typeof body.app !== "string" || !Object.hasOwn(APPS, body.app)) return fail("app");
+    app = body.app;
+  }
+
   if (typeof body.turnstileToken !== "string" || body.turnstileToken === "" || body.turnstileToken.length > 2048) {
     return fail("turnstileToken");
   }
@@ -146,6 +158,7 @@ export function validateSubmission(body) {
       appVersion: appVersion.value,
       email,
       lang,
+      app,
       turnstileToken: body.turnstileToken,
     },
   };
@@ -180,10 +193,11 @@ export function formatIssueTitle(submission) {
 /** The issue body: a table of the details, then the description. Never contains the email or IP. */
 export function formatIssueBody(submission) {
   const kind = KINDS[submission.kind] || KINDS.bug;
+  const app = APPS[submission.app] || APPS.kladd;
   const lines = [
-    "| Type | Platform | OS version | Kladd version | Language |",
-    "| --- | --- | --- | --- | --- |",
-    `| ${tableCell(kind.title)} | ${tableCell(PLATFORMS[submission.platform] || submission.platform)} | ${tableCell(submission.osVersion)} | ${tableCell(submission.appVersion)} | ${tableCell(LANGUAGES[submission.lang] || submission.lang)} |`,
+    "| App | Type | Platform | OS version | App version | Language |",
+    "| --- | --- | --- | --- | --- | --- |",
+    `| ${tableCell(app.name)} | ${tableCell(kind.title)} | ${tableCell(PLATFORMS[submission.platform] || submission.platform)} | ${tableCell(submission.osVersion)} | ${tableCell(submission.appVersion)} | ${tableCell(LANGUAGES[submission.lang] || submission.lang)} |`,
     "",
     "### Description",
     "",
@@ -199,8 +213,11 @@ export function formatIssueBody(submission) {
   return lines.join("\n") + "\n";
 }
 
-export function issueLabels(kind) {
-  return ["from-website", (KINDS[kind] || KINDS.bug).label];
+export function issueLabels(kind, app = "kladd") {
+  const labels = ["from-website", (KINDS[kind] || KINDS.bug).label];
+  const appLabel = (APPS[app] || APPS.kladd).label;
+  if (appLabel) labels.push(appLabel);
+  return labels;
 }
 
 export async function sha256Hex(text) {
@@ -329,7 +346,7 @@ export async function createIssue(env, submission, fetchImpl = fetch) {
     body: JSON.stringify({
       title: formatIssueTitle(submission),
       body: formatIssueBody(submission),
-      labels: issueLabels(submission.kind),
+      labels: issueLabels(submission.kind, submission.app),
     }),
   });
   if (!response.ok) {

@@ -154,7 +154,7 @@ describe("issue formatting", () => {
   test("body has the details table and the description, never the email", () => {
     const submission = validateSubmission({ ...validBody(), description: "Hello @someone, it breaks." }).value;
     const body = formatIssueBody(submission);
-    assert.match(body, /\| Bug report \| Mac \| macOS 27\.1 \| 1\.0 \(12\) \| English \|/);
+    assert.match(body, /\| Kladd \| Bug report \| Mac \| macOS 27\.1 \| 1\.0 \(12\) \| English \|/);
     assert.match(body, /Hello @​someone, it breaks\./);
     assert.match(body, /Reporter left a contact address \(stored privately\)\./);
     assert.equal(body.includes("reader@example.com"), false);
@@ -173,6 +173,18 @@ describe("issue formatting", () => {
     assert.deepEqual(issueLabels("bug"), ["from-website", "bug"]);
     assert.deepEqual(issueLabels("feature"), ["from-website", "enhancement"]);
     assert.deepEqual(issueLabels("question"), ["from-website", "question"]);
+  });
+
+  test("Kluss reports get the kluss label and the app in the table", () => {
+    assert.deepEqual(issueLabels("bug", "kluss"), ["from-website", "bug", "kluss"]);
+    const submission = validateSubmission({ ...validBody(), app: "kluss", platform: "ipad" }).value;
+    assert.equal(submission.app, "kluss");
+    assert.match(formatIssueBody(submission), /\| Kluss \| Bug report \| iPad \|/);
+  });
+
+  test("app defaults to Kladd and rejects unknown values", () => {
+    assert.equal(validateSubmission(validBody()).value.app, "kladd");
+    assert.deepEqual(validateSubmission({ ...validBody(), app: "other" }), { ok: false, error: "invalid_field", field: "app" });
   });
 });
 

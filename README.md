@@ -11,17 +11,28 @@ a Feature (`support.html#contact`) and Privacy Policy (`privacy.html`), in Norwe
 under `no/` when the app runs in Norwegian (`Kladd/Shared/SupportLinks.swift` in the
 app repository). Keep those paths and the `contact` id stable.
 
+Kluss, the handwritten notes app for iPad and iPhone from the same repository, has
+its own three pages next to Kladd's: `kluss.html`, `kluss-support.html` and
+`kluss-privacy.html` (and the same under `no/`). The app links to the support page,
+`kluss-support.html#contact` and the privacy policy (`Kluss/KlussSupportLinks.swift`).
+Its support form posts to the same Worker with `app: "kluss"`, and puts "[Kluss]" in
+front of the title.
+
 ## Layout
 
 ```text
 index.html          Landing page: hero, screenshots, why Kladd, features
 support.html        FAQ and contact form          (App Store "Support URL")
 privacy.html        Privacy policy                (App Store "Privacy Policy URL")
-no/                 The same three pages in Norwegian, same file names
+kluss.html          Kluss landing page            (Kluss "Marketing URL")
+kluss-support.html  Kluss FAQ and contact form    (Kluss "Support URL")
+kluss-privacy.html  Kluss privacy policy          (Kluss "Privacy Policy URL")
+no/                 The same pages in Norwegian, same file names
 404.html            Bilingual "page not found" (GitHub Pages serves it for any missing path)
 css/style.css       All styling: light and dark, no framework
 js/support.js       The contact form (shared by both languages)
 img/icon.png        App icon (512 px, exported from the app's Kladd.icns)
+img/kluss-icon.png  Kluss's app icon (512 px, from Kluss/Assets.xcassets/AppIcon.appiconset)
 img/app-store-badge*.svg  Official Apple App Store badges (English and Norwegian, light and dark)
 img/screenshots/en/ mac-1.jpg, iphone-1.jpg, ipad-1.jpg (from the App Store screenshots)
 img/screenshots/no/ The same, with the app in Norwegian

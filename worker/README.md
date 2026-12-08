@@ -26,14 +26,15 @@ package.json      Only marks the folder as ES modules and defines `npm test`
   ```json
   { "kind": "bug", "title": "…", "description": "…", "platform": "mac",
     "osVersion": "macOS 27.1", "appVersion": "1.0 (12)", "email": "…",
-    "lang": "en", "website": "", "turnstileToken": "…" }
+    "lang": "en", "app": "kladd", "website": "", "turnstileToken": "…" }
   ```
 
   1. Bodies over 20 KB are refused (413 `too_large`), malformed JSON is 400 `bad_request`.
   2. A filled-in `website` field (the honeypot) gets a fake `{ ok: true }` and nothing happens.
   3. Validation: `kind` is `bug`/`feature`/`question`, title 3–120 characters,
      description 10–5000, `platform` is `mac`/`iphone`/`ipad`/`other`, versions ≤ 40,
-     email ≤ 254 and roughly email-shaped, `lang` is `en`/`nb`. Failure is 400
+     email ≤ 254 and roughly email-shaped, `lang` is `en`/`nb`, `app` is `kladd`
+     (the default when left out) or `kluss`. Failure is 400
      `invalid_field` with `field`.
   4. Turnstile is verified with `siteverify` (secret, token, `CF-Connecting-IP`).
      Failure is 403 `turnstile_failed`.
@@ -41,8 +42,10 @@ package.json      Only marks the folder as ES modules and defines `npm test`
      `rate-<sha256 of the IP>` (the IP itself is never stored). Over the limit is
      429 `rate_limited`.
   6. The issue is created with the labels `from-website` and `bug`, `enhancement` or
-     `question`. The body is a table (type, platform, OS version, Kladd version,
-     language) and the description. `@` gets a zero-width space after it, so reports
+     `question`, plus `kluss` for Kluss reports (the Kluss support page also puts
+     "[Kluss]" in front of the title, so reports are marked even before this Worker
+     version is deployed). The body is a table (app, type, platform, OS version, app
+     version, language) and the description. `@` gets a zero-width space after it, so reports
      can't mention people. The email and IP never go into the issue; if an email was
      given, the issue says "Reporter left a contact address (stored privately)."
      A GitHub error is 502 `github_failed`.
